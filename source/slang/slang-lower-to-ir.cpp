@@ -16264,7 +16264,15 @@ RefPtr<IRModule> generateIRForTranslationUnit(
         // TODO: give error messages if any `undefined` or
         // instructions remain.
 
-        checkForMissingReturns(module, compileRequest->getSink(), CodeGenTarget::None, true);
+        // A module compiled as Slang 202c or later must return in all cases on every target,
+        // so the severity comes from the module's language version, not from the target.
+        checkForMissingReturns(
+            module,
+            compileRequest->getSink(),
+            CodeGenTarget::None,
+            true,
+            translationUnit->getModuleDecl()->languageVersion >=
+                SlangLanguageVersion::SLANG_LANGUAGE_VERSION_202C);
 
         // Check for invalid differentiable function body.
         checkAutoDiffUsages(module, compileRequest->getSink());

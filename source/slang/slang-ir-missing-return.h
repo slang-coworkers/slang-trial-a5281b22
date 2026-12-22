@@ -16,10 +16,14 @@ enum class CodeGenTarget;
 ///
 /// On the second pass, `diagnoseWarning` is set to false to suppress warnings, ensuring that only
 /// errors are emitted. This prevents duplicate warnings from appearing in both passes.
+///
+/// A module compiled as Slang 202c or later must return in all cases on every target, so the first
+/// pass reports errors for it regardless of the target and removes the diagnosed `IRMissingReturn`
+/// terminator so that the second pass does not report the same function again.
 void checkForMissingReturns(
     IRModule* module,
     DiagnosticSink* sink,
     CodeGenTarget target,
-    bool diagnoseWarning);
-
+    bool diagnoseWarning,
+    bool is202cOrLater);
 } // namespace Slang

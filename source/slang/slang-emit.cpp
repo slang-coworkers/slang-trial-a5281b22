@@ -1683,7 +1683,12 @@ Result linkAndOptimizeIR(
         SLANG_PASS(checkForOutOfBoundAccess, sink);
 
         if (requiredLoweringPassSet.missingReturn)
-            SLANG_PASS(checkForMissingReturns, sink, target, false);
+        {
+            // The linked module mixes modules of different language versions, so this pass
+            // keeps the target-based rule; a module compiled as Slang 202c or later was already
+            // diagnosed (and its `missingReturn`s removed) during lowering.
+            SLANG_PASS(checkForMissingReturns, sink, target, false, false);
+        }
 
         // For some targets, we are more restrictive about what types are allowed
         // to be used as shader parameters in ConstantBuffer/ParameterBlock.
