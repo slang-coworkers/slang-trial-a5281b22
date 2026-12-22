@@ -58,9 +58,10 @@ SlangResult compileAndInterpret(
 
     ComPtr<slang::IBlob> diagnosticBlob;
     auto module = session->loadModule(moduleName.getBuffer(), diagnosticBlob.writeRef());
-    // Diagnostics are not only for failures: a module that loads can still carry warnings or
-    // errors (e.g. a missing return), and silently dropping them makes the interpreter run
-    // broken code without a word.
+    // The blob is not only for failures: loadModule returns a module even when
+    // IR generation recorded diagnostics in it (e.g. a missing return), and
+    // silently dropping them makes the interpreter run broken code without a
+    // word.
     maybePrintDiagnostic(diagnosticBlob);
     if (!module)
     {
